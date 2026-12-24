@@ -1,0 +1,54 @@
+/* Popover. A small surface with a hairline ring and a soft shadow. It fades and
+   nudges in on open; only opacity and transform animate. */
+
+.gd-popover__positioner,
+.gd-menu__positioner {
+  z-index: var(--gd-z-dropdown);
+}
+
+.gd-popover {
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 32px));
+  max-height: min(480px, var(--available-height));
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: var(--gd-radius-base);
+  background-color: var(--gd-color-surface-floating);
+  color: var(--gd-color-fg);
+  box-shadow:
+    0 0 0 var(--gd-border-width) var(--gd-color-border-interactive),
+    var(--gd-shadow-md);
+  font-size: 14px;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--gd-duration-fast) var(--gd-ease-out),
+    transform var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+.gd-popover[data-starting-style],
+.gd-popover[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.gd-popover:focus {
+  outline: none;
+}
+
+.gd-popover h2,
+.gd-popover h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-popover {
+    transition: opacity var(--gd-duration-fast) linear;
+  }
+
+  .gd-popover[data-starting-style],
+  .gd-popover[data-ending-style] {
+    transform: none;
+  }
+}

@@ -1,0 +1,14 @@
+/* Label. Standalone form label, matching the Field label. */
+
+.gd-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gd-color-fg);
+}
+
+.gd-label__required {
+  color: var(--gd-color-danger);
+}

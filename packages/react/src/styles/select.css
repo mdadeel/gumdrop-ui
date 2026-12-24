@@ -1,0 +1,157 @@
+/* Select. The trigger shares Button's look so forms and actions line up.
+   The popup animates opacity and transform only. */
+
+.gd-select__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 180px;
+  height: calc(36px * var(--gd-density));
+  padding: 0 10px 0 12px;
+  border: 0;
+  border-radius: var(--gd-radius-base);
+  background-color: var(--gd-color-bg);
+  background-image: var(--gd-finish-chrome);
+  color: var(--gd-color-fg);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong), var(--gd-finish-edge);
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: -0.006em;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+.gd-select__trigger[data-placeholder] {
+  color: var(--gd-color-fg-muted);
+}
+
+@media (hover: hover) {
+  .gd-select__trigger:hover:not(:disabled) {
+    background-color: var(--gd-color-hover);
+  }
+}
+
+.gd-select__trigger:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 2px;
+}
+
+.gd-select__trigger[aria-invalid="true"] {
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-danger);
+}
+
+.gd-select__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gd-select__chevron {
+  flex: none;
+  color: var(--gd-color-fg-muted);
+  transition: transform var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+.gd-select__trigger[aria-expanded="true"] .gd-select__chevron {
+  transform: rotate(180deg);
+}
+
+.gd-select__value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gd-select__positioner {
+  z-index: var(--gd-z-dropdown);
+}
+
+.gd-select__popup {
+  box-sizing: border-box;
+  min-width: var(--anchor-width);
+  max-height: min(320px, var(--available-height));
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: var(--gd-radius-base);
+  background-color: var(--gd-color-surface-floating);
+  color: var(--gd-color-fg);
+  box-shadow:
+    0 0 0 var(--gd-border-width) var(--gd-color-border-interactive),
+    var(--gd-shadow-md);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--gd-duration-fast) var(--gd-ease-out),
+    transform var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+.gd-select__popup[data-starting-style],
+.gd-select__popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.gd-select__popup:focus {
+  outline: none;
+}
+
+.gd-select__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: calc(32px * var(--gd-density));
+  padding: 0 10px;
+  border-radius: calc(var(--gd-radius-md) - 4px);
+  font-size: 14px;
+  letter-spacing: -0.006em;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.gd-select__item[data-highlighted] {
+  background-color: var(--gd-color-accent);
+  color: var(--gd-color-accent-fg);
+}
+
+.gd-select__item[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gd-select__item-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gd-select__indicator {
+  display: inline-flex;
+  flex: none;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-select__popup {
+    transition: opacity var(--gd-duration-fast) linear;
+  }
+
+  .gd-select__popup[data-starting-style],
+  .gd-select__popup[data-ending-style] {
+    transform: none;
+  }
+
+  .gd-select__chevron {
+    transition: none;
+  }
+}
+
+.gd-select__trigger { min-width: min(180px, 100%); max-width: 100%; }
+.gd-select__popup { max-width: calc(100vw - 24px); }
+@media (pointer: coarse) { .gd-select__trigger { min-height: 44px; } .gd-select__item { min-height: 44px; } }
+
+@media (forced-colors: active) { .gd-select__item[data-highlighted] { outline: 2px solid Highlight; outline-offset: -2px; } }

@@ -1,0 +1,51 @@
+/* Card. A sheet of paper on the desktop: hairline ring and a short shadow.
+   Radius is capped so a "full" radius token can't make the corners balloon. */
+
+.gd-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: min(calc(var(--gd-radius-base) * 1.5), 1rem);
+  background-color: var(--gd-color-surface-raised);
+  color: var(--gd-color-fg);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border), var(--gd-shadow-sm);
+}
+
+.gd-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gd-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 24px;
+  letter-spacing: -0.012em;
+  color: var(--gd-color-fg);
+}
+
+.gd-card__description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--gd-color-fg-muted);
+}
+
+.gd-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gd-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.gd-card__footer { flex-wrap: wrap; }
+.gd-card__title, .gd-card__description, .gd-card__content { overflow-wrap: anywhere; }

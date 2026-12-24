@@ -1,0 +1,72 @@
+/* Collapsible. The trigger is a full-width row. The panel fades in with a short slide. */
+
+.gd-collapsible__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--gd-radius-sm);
+  background: transparent;
+  color: var(--gd-color-fg);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .gd-collapsible__trigger:hover {
+    background-color: var(--gd-color-hover);
+  }
+}
+
+.gd-collapsible__trigger:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 2px;
+}
+
+.gd-collapsible__trigger::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform var(--gd-duration-normal) var(--gd-ease-out);
+}
+
+.gd-collapsible__trigger[aria-expanded="true"]::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+
+.gd-collapsible__panel {
+  padding: 0 4px 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--gd-color-fg-muted);
+  animation: gd-collapsible-in var(--gd-duration-normal) var(--gd-ease-out);
+}
+
+@keyframes gd-collapsible-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-collapsible__trigger::after,
+  .gd-collapsible__panel {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@gumdrop-ui/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Source design tokens (DTCG-style JSON) and the CSS build step for gumdrop.",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

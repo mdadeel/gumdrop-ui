@@ -1,0 +1,42 @@
+/* Tooltip. Fades and nudges in on open. Base UI sets data-starting-style and
+   data-ending-style, so the enter and exit motion uses only opacity and transform. */
+
+.gd-tooltip__positioner {
+  z-index: var(--gd-z-tooltip);
+}
+
+.gd-tooltip {
+  z-index: var(--gd-z-tooltip);
+  max-width: 240px;
+  padding: 6px 10px;
+  border-radius: min(var(--gd-radius-base), 10px);
+  background-color: var(--gd-color-tooltip);
+  color: var(--gd-color-tooltip-fg);
+  box-shadow:
+    0 0 0 var(--gd-border-width) rgb(0 0 0 / 0.35),
+    var(--gd-shadow-md);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: -0.006em;
+  transform-origin: var(--transform-origin, center);
+  transition:
+    opacity var(--gd-duration-fast) var(--gd-ease-out),
+    transform var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+.gd-tooltip[data-starting-style],
+.gd-tooltip[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-tooltip {
+    transition: opacity var(--gd-duration-fast) linear;
+  }
+
+  .gd-tooltip[data-starting-style],
+  .gd-tooltip[data-ending-style] {
+    transform: none;
+  }
+}

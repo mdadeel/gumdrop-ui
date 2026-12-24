@@ -1,0 +1,16 @@
+/* Separator. A 1px hairline in the border token. */
+
+.gd-separator {
+  flex: none;
+  margin: 0;
+  border: 0;
+  background-color: var(--gd-color-border);
+  height: var(--gd-border-width);
+  width: 100%;
+}
+
+.gd-separator[aria-orientation="vertical"] {
+  width: var(--gd-border-width);
+  height: auto;
+  align-self: stretch;
+}

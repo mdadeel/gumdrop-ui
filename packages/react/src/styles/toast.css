@@ -1,0 +1,137 @@
+/* Toast. A stack pinned to the bottom on mobile and the bottom-right on desktop.
+   Entry and exit use transform and opacity. Each toast has a hairline ring. */
+
+.gd-toast-viewport {
+  position: fixed;
+  z-index: var(--gd-z-toast);
+  left: 16px;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.gd-toast {
+  --gd-toast-accent: var(--gd-color-border-strong);
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 12px 12px 14px;
+  border-radius: var(--gd-radius-base);
+  background-color: var(--gd-color-surface-floating);
+  color: var(--gd-color-fg);
+  box-shadow:
+    0 0 0 var(--gd-border-width) var(--gd-color-border-interactive),
+    var(--gd-shadow-md);
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    transform var(--gd-duration-normal) var(--gd-ease-emphasized),
+    opacity var(--gd-duration-normal) var(--gd-ease-out);
+}
+
+.gd-toast--success {
+  --gd-toast-accent: var(--gd-color-success);
+}
+
+.gd-toast--error {
+  --gd-toast-accent: var(--gd-color-danger);
+}
+
+.gd-toast::before {
+  content: "";
+  flex: none;
+  align-self: stretch;
+  width: 2px;
+  margin: 2px 0;
+  border-radius: 2px;
+  background-color: var(--gd-toast-accent);
+}
+
+.gd-toast[data-starting-style],
+.gd-toast[data-ending-style] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.gd-toast__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.gd-toast__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.gd-toast__description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--gd-color-fg-muted);
+}
+
+.gd-toast__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px -4px 0 0;
+  border: 0;
+  border-radius: var(--gd-radius-sm);
+  background: transparent;
+  color: var(--gd-color-fg-muted);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .gd-toast__close:hover {
+    background-color: var(--gd-color-hover);
+    color: var(--gd-color-fg);
+  }
+}
+
+@media (pointer: coarse) {
+  .gd-toast__close {
+    width: 40px;
+    height: 40px;
+    margin: -8px -8px 0 0;
+  }
+}
+
+.gd-toast__close:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .gd-toast-viewport {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    width: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-toast {
+    transition: opacity var(--gd-duration-fast) linear;
+  }
+
+  .gd-toast[data-starting-style],
+  .gd-toast[data-ending-style] {
+    transform: none;
+  }
+}

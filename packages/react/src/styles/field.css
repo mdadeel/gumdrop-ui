@@ -1,0 +1,29 @@
+/* Field: label, description, and error. Layout only; the control is styled in input.css. */
+
+.gd-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.gd-field__label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--gd-color-fg);
+  cursor: default;
+}
+
+.gd-field__description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gd-color-fg-muted);
+}
+
+.gd-field__error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gd-color-danger);
+}

@@ -1,0 +1,148 @@
+/* Checkbox and Switch. Both are built on Base UI roots, so state is driven by
+   data-checked / data-disabled attributes, not classes we toggle ourselves.
+   The switch thumb moves with transform only. */
+
+.gd-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.gd-choice__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gd-choice__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--gd-color-fg);
+  cursor: pointer;
+  user-select: none;
+}
+
+.gd-choice__description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--gd-color-fg-muted);
+}
+
+/* Checkbox */
+.gd-checkbox {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: min(calc(var(--gd-radius-base) * 0.5), 6px);
+  background-color: var(--gd-color-bg);
+  background-image: var(--gd-finish-chrome);
+  color: var(--gd-color-accent-fg);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong), var(--gd-finish-edge);
+  cursor: pointer;
+  transition:
+    background-color var(--gd-duration-fast) var(--gd-ease-out),
+    box-shadow var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+@media (hover: hover) {
+  .gd-checkbox:hover:not(:disabled) {
+    box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-fg-muted);
+  }
+}
+
+.gd-checkbox[data-checked],
+.gd-checkbox[data-indeterminate] {
+  background-color: var(--gd-color-accent);
+  background-image: var(--gd-finish-gel);
+}
+
+.gd-checkbox:focus-visible,
+.gd-switch:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 2px;
+}
+
+.gd-checkbox__indicator {
+  display: inline-flex;
+  color: inherit;
+}
+
+.gd-checkbox[data-disabled],
+.gd-switch[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Switch */
+.gd-switch {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  margin: 1px 0 0;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--gd-radius-full);
+  background-color: var(--gd-color-border-strong);
+  box-shadow: var(--gd-finish-pressed);
+  cursor: pointer;
+  transition: background-color var(--gd-duration-normal) var(--gd-ease-out);
+}
+
+.gd-switch[data-checked] {
+  background-color: var(--gd-color-accent);
+}
+
+.gd-switch__thumb {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--gd-radius-full);
+  background-color: #fff;
+  background-image: linear-gradient(to bottom, transparent 35%, rgb(0 0 0 / 0.14));
+  /* The dark ring keeps a white thumb visible on light accents. */
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.45);
+  transform: translateX(0);
+  transition: transform var(--gd-duration-normal) var(--gd-ease-emphasized);
+}
+
+.gd-switch[data-checked] .gd-switch__thumb {
+  transform: translateX(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-checkbox,
+  .gd-switch,
+  .gd-switch__thumb {
+    transition: none;
+  }
+}
+
+/* Touch target. The control stays visually small, but its hit area grows to at
+   least 28px so it meets the 24px minimum. The label already toggles it too. */
+.gd-checkbox::after,
+.gd-radio::after,
+.gd-switch::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+
+.gd-switch::after {
+  inset: -4px -2px;
+}
+.gd-choice__text { overflow-wrap: anywhere; }
+.gd-choice:has([data-disabled]) .gd-choice__label { cursor: not-allowed; }
+/* A stable outline keeps custom light accents visible against light surfaces. */
+.gd-checkbox[data-checked], .gd-checkbox[data-indeterminate] { box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong); }
+.gd-switch[data-checked] { box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong), var(--gd-finish-pressed); }

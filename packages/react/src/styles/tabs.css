@@ -1,0 +1,94 @@
+/* Tabs. Folder tabs: the active one is cut from the same sheet as the panel below it. */
+
+.gd-tabs__list {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 2px 6px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: var(--gd-border-width) solid var(--gd-color-border-interactive);
+}
+
+.gd-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+.gd-tabs__tab {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: calc(34px * var(--gd-density));
+  padding: 0 14px;
+  border: var(--gd-border-width) solid var(--gd-color-border-interactive);
+  border-bottom: 0;
+  border-radius: min(var(--gd-radius-base), 10px) min(var(--gd-radius-base), 10px) 0 0;
+  background: var(--gd-finish-chrome) var(--gd-color-surface);
+  color: var(--gd-color-fg-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.011em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+@media (hover: hover) {
+  .gd-tabs__tab:hover {
+    color: var(--gd-color-fg);
+  }
+}
+
+.gd-tabs__tab[data-active] {
+  background: var(--gd-color-surface-raised);
+  color: var(--gd-color-fg);
+}
+
+.gd-tabs__tab:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: -2px;
+}
+
+.gd-tabs__tab[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Accent cap, so the active tab reads without relying on the fill alone. */
+.gd-tabs__tab[data-active]::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -1px;
+  height: 3px;
+  background-color: var(--gd-color-accent);
+  border-radius: 0 0 3px 3px;
+}
+
+.gd-tabs__panel {
+  padding-top: 16px;
+  animation: gd-tabs-in var(--gd-duration-normal) var(--gd-ease-out);
+}
+
+@keyframes gd-tabs-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-tabs__tab,
+  .gd-tabs__panel {
+    transition: none;
+    animation: none;
+  }
+}

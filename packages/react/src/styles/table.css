@@ -1,0 +1,81 @@
+/* Table. List view: chrome header, banded rows, and horizontal scroll on the wrapper. */
+
+.gd-table-wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--gd-color-surface-raised);
+  border-radius: var(--gd-radius-base);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-interactive);
+}
+
+.gd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: var(--gd-color-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.gd-table__caption {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--gd-color-fg-muted);
+  caption-side: bottom;
+}
+
+.gd-table__th {
+  height: calc(34px * var(--gd-density));
+  padding: 0 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--gd-color-fg);
+  background: var(--gd-finish-chrome) var(--gd-color-surface);
+  border-bottom: var(--gd-border-width) solid var(--gd-color-border);
+  white-space: nowrap;
+}
+
+.gd-table__td {
+  height: calc(42px * var(--gd-density));
+  padding: 0 16px;
+  border-bottom: var(--gd-border-width) solid var(--gd-color-border);
+  vertical-align: middle;
+}
+
+.gd-table__body .gd-table__row:last-child > .gd-table__td {
+  border-bottom: 0;
+}
+
+.gd-table__body .gd-table__row:nth-child(even) {
+  background-color: color-mix(in srgb, var(--gd-color-accent) 6%, transparent);
+}
+
+.gd-table__body .gd-table__row {
+  transition: background-color var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+@media (hover: hover) {
+  .gd-table__body .gd-table__row:hover {
+    background-color: var(--gd-color-hover);
+  }
+}
+
+.gd-table__footer {
+  background-color: var(--gd-color-surface);
+  font-weight: 500;
+}
+
+.gd-table__footer .gd-table__td {
+  border-bottom: 0;
+  border-top: var(--gd-border-width) solid var(--gd-color-border);
+}
+.gd-table-wrap:focus-visible { outline: 2px solid var(--gd-color-ring); outline-offset: 2px; }
+.gd-table__td { overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-table__body .gd-table__row {
+    transition: none;
+  }
+}

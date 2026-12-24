@@ -1,0 +1,102 @@
+/* Sheet. Slides in from an edge with a transform. The backdrop fades. On small
+   screens it takes most of the viewport width, and on desktop it stays at a
+   readable width. Respects safe-area insets at the bottom. */
+
+.gd-sheet__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--gd-z-modal);
+  background-color: rgb(0 0 0 / 0.45);
+  transition: opacity var(--gd-duration-normal) var(--gd-ease-out);
+}
+
+.gd-sheet__backdrop[data-starting-style],
+.gd-sheet__backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.gd-sheet {
+  --gd-sheet-size: min(380px, 88vw);
+
+  position: fixed;
+  z-index: var(--gd-z-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: var(--gd-color-surface-overlay);
+  color: var(--gd-color-fg);
+  box-shadow:
+    0 0 0 var(--gd-border-width) var(--gd-color-border-interactive),
+    var(--gd-shadow-lg);
+  transition:
+    transform var(--gd-duration-normal) var(--gd-ease-emphasized),
+    opacity var(--gd-duration-normal) var(--gd-ease-out);
+}
+
+.gd-sheet--right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--gd-sheet-size);
+  border-radius: var(--gd-radius-base) 0 0 var(--gd-radius-base);
+}
+
+.gd-sheet--left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--gd-sheet-size);
+  border-radius: 0 var(--gd-radius-base) var(--gd-radius-base) 0;
+}
+
+.gd-sheet--bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 85vh;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  border-radius: var(--gd-radius-base) var(--gd-radius-base) 0 0;
+}
+
+.gd-sheet--right[data-starting-style],
+.gd-sheet--right[data-ending-style] {
+  transform: translateX(100%);
+}
+
+.gd-sheet--left[data-starting-style],
+.gd-sheet--left[data-ending-style] {
+  transform: translateX(-100%);
+}
+
+.gd-sheet--bottom[data-starting-style],
+.gd-sheet--bottom[data-ending-style] {
+  transform: translateY(100%);
+}
+
+.gd-sheet:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-sheet,
+  .gd-sheet__backdrop {
+    transition: opacity var(--gd-duration-fast) linear;
+  }
+
+  .gd-sheet--right[data-starting-style],
+  .gd-sheet--right[data-ending-style],
+  .gd-sheet--left[data-starting-style],
+  .gd-sheet--left[data-ending-style],
+  .gd-sheet--bottom[data-starting-style],
+  .gd-sheet--bottom[data-ending-style] {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+.gd-sheet > .gd-dialog__title:first-child {
+  margin: -20px -20px 4px;
+}

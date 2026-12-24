@@ -1,0 +1,207 @@
+/* Button. Molded from the finish tokens: gel for accent fills, chrome for neutral ones.
+   Gloss stays inside the 8px padding, so it never lowers the label's contrast. */
+
+.gd-button {
+  --gd-button-h: calc(36px * var(--gd-density));
+  --gd-button-px: 14px;
+  --gd-button-fs: 14px;
+  --gd-button-bg: transparent;
+  --gd-button-fg: var(--gd-color-fg);
+  --gd-button-image: none;
+  --gd-button-shadow: none;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--gd-button-h);
+  max-width: 100%;
+  padding: 5px var(--gd-button-px);
+  border: 0;
+  border-radius: var(--gd-radius-base);
+  background-color: var(--gd-button-bg);
+  background-image: var(--gd-button-image);
+  color: var(--gd-button-fg);
+  box-shadow: var(--gd-button-shadow);
+  font-family: inherit;
+  font-size: var(--gd-button-fs);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.011em;
+  white-space: normal;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color var(--gd-duration-fast) var(--gd-ease-out),
+    color var(--gd-duration-fast) var(--gd-ease-out),
+    box-shadow var(--gd-duration-fast) var(--gd-ease-out),
+    transform var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+/* Sizes */
+.gd-button--sm {
+  --gd-button-h: calc(32px * var(--gd-density));
+  --gd-button-px: 12px;
+  --gd-button-fs: 13px;
+}
+.gd-button--md {
+  --gd-button-h: calc(36px * var(--gd-density));
+  --gd-button-px: 14px;
+  --gd-button-fs: 14px;
+}
+.gd-button--lg {
+  --gd-button-h: calc(44px * var(--gd-density));
+  --gd-button-px: 18px;
+  --gd-button-fs: 15px;
+}
+
+/* Touch targets: grow small sizes on coarse pointers (WCAG 2.2 target size, with headroom). */
+@media (pointer: coarse) {
+  .gd-button--sm {
+    --gd-button-h: 40px;
+  }
+  .gd-button--md {
+    --gd-button-h: 44px;
+  }
+}
+
+/* Variants */
+.gd-button--primary {
+  --gd-button-bg: var(--gd-color-accent);
+  --gd-button-fg: var(--gd-color-accent-fg);
+  --gd-button-image: var(--gd-finish-gel);
+  --gd-button-shadow: var(--gd-finish-gel-edge);
+}
+
+.gd-button--secondary {
+  --gd-button-bg: var(--gd-color-surface-raised);
+  --gd-button-fg: var(--gd-color-fg);
+  --gd-button-image: var(--gd-finish-chrome);
+  --gd-button-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-interactive), var(--gd-finish-edge);
+}
+
+.gd-button--ghost {
+  --gd-button-bg: transparent;
+  --gd-button-fg: var(--gd-color-fg);
+}
+
+.gd-button--danger {
+  --gd-button-bg: var(--gd-color-danger);
+  --gd-button-fg: var(--gd-color-danger-fg);
+  --gd-button-image: var(--gd-finish-gel);
+  --gd-button-shadow: var(--gd-finish-gel-edge);
+}
+
+@media (hover: hover) {
+  .gd-button--primary:hover:not(:disabled) {
+    --gd-button-bg: var(--gd-color-accent-hover);
+  }
+  .gd-button--secondary:hover:not(:disabled) {
+    --gd-button-bg: var(--gd-color-hover);
+    --gd-button-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong), var(--gd-finish-edge);
+  }
+  .gd-button--ghost:hover:not(:disabled) {
+    --gd-button-bg: var(--gd-color-hover);
+  }
+  .gd-button--danger:hover:not(:disabled) {
+    --gd-button-bg: var(--gd-color-danger-hover);
+  }
+}
+
+.gd-button--full {
+  width: 100%;
+}
+
+/* States */
+.gd-button:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 2px;
+}
+
+.gd-button:disabled {
+  --gd-button-bg: var(--gd-color-surface);
+  --gd-button-fg: var(--gd-color-fg-muted);
+  --gd-button-image: none;
+  --gd-button-shadow: inset 0 0 0 var(--gd-border-width) var(--gd-color-border-subtle);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.gd-button[data-loading],
+.gd-button[data-loading]:disabled {
+  --gd-button-bg: var(--gd-color-surface);
+  --gd-button-fg: var(--gd-color-fg);
+  --gd-button-image: none;
+  --gd-button-shadow: inset 0 0 0 var(--gd-border-width) var(--gd-color-border-interactive);
+  opacity: 1;
+  cursor: wait;
+}
+
+.gd-button__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Loading spinner */
+.gd-button__spinner {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: gd-spin 0.7s linear infinite;
+}
+
+@keyframes gd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gd-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Pressing pushes the control in: the gloss goes and a shadow falls inside. */
+.gd-button:active:not(:disabled),
+.gd-button[aria-pressed="true"]:not(:disabled) {
+  --gd-button-image: none;
+}
+.gd-button--primary:active:not(:disabled),
+.gd-button--danger:active:not(:disabled) {
+  --gd-button-shadow: var(--gd-finish-pressed);
+}
+.gd-button--secondary:active:not(:disabled),
+.gd-button--secondary[aria-pressed="true"]:not(:disabled) {
+  --gd-button-image: var(--gd-finish-chrome-pressed);
+  --gd-button-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong), var(--gd-finish-well);
+}
+/* Finish "flat" has no inner shadow, so keep a movement cue as well. */
+@media (prefers-reduced-motion: no-preference) {
+  .gd-button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+/* Reduced motion: keep color feedback, drop movement, replace spin with a gentle pulse. */
+@media (prefers-reduced-motion: reduce) {
+  .gd-button__spinner {
+    animation: gd-pulse 1.4s ease-in-out infinite;
+    border-right-color: currentColor;
+  }
+}

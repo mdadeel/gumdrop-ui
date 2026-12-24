@@ -1,0 +1,19 @@
+/* Kbd. A small key cap with a hairline ring and a tabular mono face. */
+
+.gd-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--gd-radius-sm);
+  background-color: var(--gd-color-surface);
+  background-image: var(--gd-finish-chrome);
+  color: var(--gd-color-fg);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-interactive), 0 2px 0 0 var(--gd-color-border-strong);
+  font-family: var(--gd-font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}

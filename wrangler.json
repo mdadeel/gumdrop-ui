@@ -1,0 +1,15 @@
+{
+  "name": "gumdrop-ui",
+  "compatibility_date": "2025-01-01",
+  "previews": {},
+  "assets": {
+    "directory": "./apps/playground/dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/google7ecf99f475b9e5b2.html"
+    ]
+  },
+  "main": "apps/playground/worker.mjs"
+}

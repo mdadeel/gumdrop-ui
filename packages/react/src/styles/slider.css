@@ -1,0 +1,77 @@
+/* Slider. The track and fill are thin bars. The thumb is a 20px disc that gets a
+   focus ring; its hit area is larger than it looks, for touch. */
+
+.gd-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.gd-slider__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.gd-slider__label {
+  font-weight: 500;
+  color: var(--gd-color-fg);
+}
+
+.gd-slider__value {
+  color: var(--gd-color-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gd-slider__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 20px;
+  width: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.gd-slider__track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: var(--gd-radius-full);
+  background-color: var(--gd-color-hover);
+  box-shadow: inset 0 0 0 var(--gd-border-width) var(--gd-color-border-interactive), var(--gd-finish-well);
+}
+
+/* Base UI sets position: relative and height: inherit inline. Only the color is ours. */
+.gd-slider__indicator {
+  border-radius: inherit;
+  background-color: var(--gd-color-accent);
+  box-shadow: var(--gd-finish-gel-edge);
+}
+
+/* Base UI sets position, inset-inline-start, top and translate(-50%, -50%) inline.
+   Do not add left or margin offsets here, or the thumb would be shifted twice. */
+.gd-slider__thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--gd-radius-full);
+  background-color: var(--gd-color-surface-raised);
+  background-image: var(--gd-finish-chrome);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong), var(--gd-finish-edge);
+  cursor: grab;
+}
+
+.gd-slider__thumb:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 3px;
+}
+
+.gd-slider__thumb:active {
+  cursor: grabbing;
+}
+/* Expand the thumb's hit area without changing its visual size. */
+.gd-slider__thumb::after { content: ""; position: absolute; inset: -12px; }
+@media (pointer: coarse) { .gd-slider__control { height: 44px; } }

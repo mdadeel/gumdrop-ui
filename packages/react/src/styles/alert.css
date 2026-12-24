@@ -1,0 +1,44 @@
+/* Alert. A tinted surface with a hairline ring. Status is shown by an edge bar and
+   the icon, never by color alone, so the message still reads in grayscale. */
+
+.gd-alert {
+  --gd-alert-accent: var(--gd-color-fg-muted);
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px 12px 18px;
+  border-radius: var(--gd-radius-base);
+  background-color: var(--gd-color-surface);
+  color: var(--gd-color-fg);
+  box-shadow: inset 4px 0 0 var(--gd-alert-accent), inset 0 0 0 var(--gd-border-width) var(--gd-color-border);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.gd-alert--success { --gd-alert-accent: var(--gd-color-success); }
+.gd-alert--warning { --gd-alert-accent: var(--gd-color-warning); }
+.gd-alert--danger { --gd-alert-accent: var(--gd-color-danger); }
+
+.gd-alert__icon {
+  flex: none;
+  display: inline-flex;
+  margin-top: 1px;
+  color: var(--gd-alert-accent);
+}
+
+.gd-alert__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gd-alert__title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.gd-alert__description {
+  color: var(--gd-color-fg-muted);
+}

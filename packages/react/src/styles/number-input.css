@@ -1,0 +1,85 @@
+/* NumberInput. One control: the .gd-input field and two ghost steppers share a
+   single border. The container draws the ring (inset 2px keeps the input's own
+   focus ring inside the border), the input keeps its focus ring, and each
+   stepper is separated from the input and from each other by a subtle line. */
+
+.gd-number-input {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border-radius: var(--gd-radius-base);
+  overflow: hidden;
+  background-color: var(--gd-color-bg);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong), var(--gd-finish-well);
+  transition: box-shadow var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+.gd-number-input__input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 2px;
+}
+
+.gd-number-input__step {
+  flex: none;
+  width: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: var(--gd-finish-chrome) var(--gd-color-surface);
+  box-shadow: none;
+  color: var(--gd-color-fg);
+  border-inline-start: var(--gd-border-width) solid var(--gd-color-border-interactive);
+}
+
+@media (hover: hover) {
+  .gd-number-input__step:hover:not(:disabled) {
+    background-color: var(--gd-color-hover);
+  }
+}
+
+.gd-number-input__step:disabled {
+  color: var(--gd-color-fg-muted);
+  cursor: not-allowed;
+}
+
+/* Whole-control feedback: the container mirrors the input's focus and invalid
+   rings; the steppers share the border. */
+.gd-number-input:has(>.gd-number-input__input:focus-visible) {
+  box-shadow: 0 0 0 2px var(--gd-color-ring);
+}
+
+.gd-number-input:has(>.gd-number-input__input[aria-invalid="true"]) {
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-danger);
+}
+
+/* Hide the native spinners; our steppers replace them. */
+.gd-number-input__input::-webkit-outer-spin-button,
+.gd-number-input__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.gd-number-input__input {
+  -moz-appearance: textfield;
+}
+
+@media (pointer: coarse) {
+  .gd-number-input__step {
+    width: 48px;
+  }
+}
+
+@media (forced-colors: active) {
+  .gd-number-input,
+  .gd-number-input__step {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-number-input {
+    transition: none;
+  }
+}

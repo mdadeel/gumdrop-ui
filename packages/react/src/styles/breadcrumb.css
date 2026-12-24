@@ -1,0 +1,50 @@
+/* Breadcrumb. A single wrapping row. The current page is plain text, not a link. */
+
+.gd-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.gd-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.gd-breadcrumb__link {
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--gd-color-fg-muted);
+  text-decoration: none;
+  border-radius: var(--gd-radius-sm);
+}
+
+@media (hover: hover) {
+  .gd-breadcrumb__link:hover {
+    color: var(--gd-color-fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.gd-breadcrumb__link:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 2px;
+}
+
+.gd-breadcrumb__current {
+  color: var(--gd-color-fg);
+  font-weight: 500;
+}
+
+.gd-breadcrumb__separator {
+  color: var(--gd-color-border-strong);
+}

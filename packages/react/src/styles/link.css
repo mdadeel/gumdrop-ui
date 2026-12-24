@@ -1,0 +1,46 @@
+/* Link. The underline is offset and thin, and it is set with text-decoration
+   so the text keeps its own color. Focus uses the shared ring. */
+
+.gd-link {
+  color: color-mix(in oklab, var(--gd-color-accent) var(--gd-accent-mix), var(--gd-color-fg));
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  border-radius: var(--gd-radius-sm);
+  transition: text-decoration-color var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+.gd-link--always {
+  text-decoration-color: currentColor;
+}
+
+.gd-link--hover {
+  text-decoration-line: none;
+}
+
+.gd-link--none {
+  text-decoration-line: none;
+}
+
+@media (hover: hover) {
+  .gd-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .gd-link--hover:hover {
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+  }
+}
+
+.gd-link:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-link {
+    transition: none;
+  }
+}

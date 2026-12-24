@@ -1,0 +1,40 @@
+/* Base layer. Scoped to .gd-root so it never leaks into a host page's styles. */
+
+.gd-root {
+  font-family: var(--gd-font-sans);
+  color: var(--gd-color-fg);
+  background-color: var(--gd-color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.gd-root *,
+.gd-root *::before,
+.gd-root *::after {
+  box-sizing: border-box;
+}
+
+.gd-root :focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 2px;
+}
+/* Preserve recognizable controls when the OS replaces authored colors. */
+@media (forced-colors: active) {
+  .gd-button, .gd-input, .gd-checkbox, .gd-radio, .gd-switch, .gd-select__trigger, .gd-badge { border: 1px solid ButtonText; }
+  .gd-checkbox[data-checked], .gd-switch[data-checked] { background: Highlight; color: HighlightText; }
+  .gd-switch__thumb { background: ButtonText; }
+  .gd-radio__indicator { background: Highlight; }
+}
+
+/* Turns the molded look off without touching any component. */
+[data-finish="flat"] {
+  --gd-finish-gel: none;
+  --gd-finish-chrome: none;
+  --gd-finish-chrome-pressed: none;
+  --gd-finish-pinstripe: none;
+  --gd-finish-edge: 0 0 transparent;
+  --gd-finish-gel-edge: 0 0 transparent;
+  --gd-finish-well: 0 0 transparent;
+  --gd-finish-pressed: 0 0 transparent;
+}

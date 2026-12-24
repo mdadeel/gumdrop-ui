@@ -1,0 +1,73 @@
+/* Radio. Same ring-based look as Checkbox. The dot scales in with transform only. */
+
+.gd-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gd-radio {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--gd-radius-full);
+  background-color: var(--gd-color-bg);
+  background-image: var(--gd-finish-chrome);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong), var(--gd-finish-edge);
+  cursor: pointer;
+  transition: box-shadow var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+@media (hover: hover) {
+  .gd-radio:hover:not(:disabled) {
+    box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-fg-muted);
+  }
+}
+
+.gd-radio[data-checked] {
+  background-color: var(--gd-color-accent);
+  background-image: var(--gd-finish-gel);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong);
+}
+
+.gd-radio:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 2px;
+}
+
+.gd-radio[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gd-radio__indicator {
+  display: block;
+  position: absolute;
+  inset: 5px;
+  border-radius: var(--gd-radius-full);
+  background-color: var(--gd-color-accent-fg);
+  transform: scale(0);
+  transition: transform var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+.gd-radio__indicator[data-checked] {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-radio,
+  .gd-radio__indicator {
+    transition: none;
+  }
+}
+
+/* Touch target. See choice.css; the hit area is widened without changing the look. */
+.gd-radio::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}

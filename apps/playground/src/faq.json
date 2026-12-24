@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What is Gumdrop?",
+    "answer": "A React component library with a tactile, turn-of-the-century desktop finish. It covers the everyday controls an app needs, plus a set of ready-made blocks."
+  },
+  {
+    "question": "How do I get started with Gumdrop?",
+    "answer": "Add one component with the shadcn CLI, or install the whole package from this site. The install page has both commands."
+  },
+  {
+    "question": "Can I customize Gumdrop components?",
+    "answer": "Yes. The provider sets color, corners, finish, density, typeface and light or dark mode. Every value is a CSS variable, and if you copied the source you can change anything."
+  },
+  {
+    "question": "Do I need Tailwind?",
+    "answer": "Not for the components. They ship with plain CSS. The shadcn CLI does expect a project it recognizes, so use the package if you do not have one."
+  },
+  {
+    "question": "Are the components accessible?",
+    "answer": "They are built on Base UI, which handles focus, keyboard and screen reader behavior. Default colors are tested against WCAG AA. Test your own theme and content too."
+  }
+]

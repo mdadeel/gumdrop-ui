@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+*.tsbuildinfo
+apps/playground/src/generated/
+apps/playground/public/r/
+apps/playground/public/gumdrop-react.tgz
+
+# test / tooling caches
+coverage/
+.vite/
+.eslintcache
+
+# env and logs
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Cloudflare local state
+.wrangler/

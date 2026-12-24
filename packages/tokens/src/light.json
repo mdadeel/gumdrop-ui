@@ -1,0 +1,156 @@
+{
+  "accent-mix": {
+    "$value": "100%",
+    "$type": "percentage"
+  },
+  "color": {
+    "bg": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#eeeff2",
+      "$type": "color"
+    },
+    "surface-raised": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "surface-overlay": {
+      "$value": "#f4f5f7",
+      "$type": "color"
+    },
+    "surface-floating": {
+      "$value": "#fbfbfc",
+      "$type": "color"
+    },
+    "fg": {
+      "$value": "#1c1c21",
+      "$type": "color"
+    },
+    "fg-muted": {
+      "$value": "#585964",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "#c6c8d0",
+      "$type": "color"
+    },
+    "border-subtle": {
+      "$value": "#dcdde3",
+      "$type": "color"
+    },
+    "border-interactive": {
+      "$value": "#9fa1ac",
+      "$type": "color"
+    },
+    "border-strong": {
+      "$value": "#7d7f8b",
+      "$type": "color"
+    },
+    "hover": {
+      "$value": "#e4e6eb",
+      "$type": "color"
+    },
+    "ring": {
+      "$value": "#0a7690",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#0a7690",
+      "$type": "color"
+    },
+    "accent-fg": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "accent-hover": {
+      "$value": "#096880",
+      "$type": "color"
+    },
+    "danger": {
+      "$value": "#b3202c",
+      "$type": "color"
+    },
+    "danger-fg": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "danger-hover": {
+      "$value": "#8f1721",
+      "$type": "color"
+    },
+    "warning": {
+      "$value": "#8a4300",
+      "$type": "color"
+    },
+    "success": {
+      "$value": "#1c6b3c",
+      "$type": "color"
+    },
+    "success-fg": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "tooltip": {
+      "$value": "#fffbd1",
+      "$type": "color"
+    },
+    "tooltip-fg": {
+      "$value": "#1c1c21",
+      "$type": "color"
+    }
+  },
+  "shadow": {
+    "xs": {
+      "$value": "0 1px 1px rgba(28, 28, 33, 0.08)",
+      "$type": "shadow"
+    },
+    "sm": {
+      "$value": "0 1px 3px rgba(28, 28, 33, 0.14)",
+      "$type": "shadow"
+    },
+    "md": {
+      "$value": "0 6px 18px -4px rgba(28, 28, 33, 0.28), 0 2px 4px rgba(28, 28, 33, 0.08)",
+      "$type": "shadow"
+    },
+    "lg": {
+      "$value": "0 24px 56px -12px rgba(28, 28, 33, 0.45), 0 6px 14px -4px rgba(28, 28, 33, 0.18)",
+      "$type": "shadow"
+    }
+  },
+  "finish": {
+    "gel": {
+      "$value": "linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 9px), linear-gradient(to top, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 9px)",
+      "$type": "gradient"
+    },
+    "chrome": {
+      "$value": "linear-gradient(to bottom, #ffffff, #e3e5ea)",
+      "$type": "gradient"
+    },
+    "chrome-pressed": {
+      "$value": "linear-gradient(to bottom, #c9ccd4, #dcdee4)",
+      "$type": "gradient"
+    },
+    "pinstripe": {
+      "$value": "repeating-linear-gradient(to bottom, #b4b6c1 0 1px, transparent 1px 3px)",
+      "$type": "gradient"
+    },
+    "edge": {
+      "$value": "inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(28, 28, 33, 0.16)",
+      "$type": "shadow"
+    },
+    "gel-edge": {
+      "$value": "inset 0 0 0 1px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(28, 28, 33, 0.3)",
+      "$type": "shadow"
+    },
+    "well": {
+      "$value": "inset 0 1px 3px rgba(28, 28, 33, 0.22)",
+      "$type": "shadow"
+    },
+    "pressed": {
+      "$value": "inset 0 2px 5px rgba(0, 0, 0, 0.35)",
+      "$type": "shadow"
+    }
+  }
+}

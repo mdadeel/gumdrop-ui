@@ -1,0 +1,83 @@
+/* Input. The border is a box-shadow ring (no layout cost), so it matches Button's approach.
+   Border color is border-strong so the field boundary meets WCAG 3:1 for UI components. */
+
+.gd-input {
+  --gd-input-h: calc(36px * var(--gd-density));
+  --gd-input-fs: 14px;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--gd-input-h);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--gd-radius-base);
+  background-color: var(--gd-color-bg);
+  color: var(--gd-color-fg);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong), var(--gd-finish-well);
+  font-family: inherit;
+  font-size: var(--gd-input-fs);
+  letter-spacing: -0.006em;
+  appearance: none;
+  transition: box-shadow var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+.gd-input--sm {
+  --gd-input-h: calc(32px * var(--gd-density));
+  --gd-input-fs: 13px;
+  padding: 0 10px;
+}
+.gd-input--md {
+  --gd-input-h: calc(36px * var(--gd-density));
+  --gd-input-fs: 14px;
+}
+.gd-input--lg {
+  --gd-input-h: calc(44px * var(--gd-density));
+  --gd-input-fs: 15px;
+  padding: 0 14px;
+}
+
+@media (pointer: coarse) {
+  .gd-input--sm {
+    --gd-input-h: 40px;
+  }
+  .gd-input--md {
+    --gd-input-h: 44px;
+  }
+}
+
+.gd-input::placeholder {
+  color: var(--gd-color-fg-muted);
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .gd-input:hover:not(:disabled):not(:focus) {
+    box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-fg-muted), var(--gd-finish-well);
+  }
+}
+
+.gd-input:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 1px;
+}
+
+.gd-input[aria-invalid="true"] {
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-danger), var(--gd-finish-well);
+}
+
+.gd-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Prevent mobile Safari from zooming into text entry. */
+@media (max-width: 639px) {
+  .gd-input, .gd-input--sm, .gd-input--md, .gd-input--lg { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-input {
+    transition: none;
+  }
+}

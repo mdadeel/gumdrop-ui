@@ -1,0 +1,59 @@
+/* Avatar. Neutral by default; the fallback uses the hover surface so it stays calm. */
+
+.gd-avatar {
+  --gd-avatar-size: 32px;
+  --gd-avatar-fs: 12px;
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--gd-avatar-size);
+  height: var(--gd-avatar-size);
+  overflow: hidden;
+  border-radius: var(--gd-radius-full);
+  background-color: var(--gd-color-hover);
+  background-image: var(--gd-finish-chrome);
+  color: var(--gd-color-fg);
+  font-size: var(--gd-avatar-fs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.gd-avatar--sm {
+  --gd-avatar-size: 24px;
+  --gd-avatar-fs: 10px;
+}
+.gd-avatar--md {
+  --gd-avatar-size: 32px;
+  --gd-avatar-fs: 12px;
+}
+.gd-avatar--lg {
+  --gd-avatar-size: 48px;
+  --gd-avatar-fs: 16px;
+}
+
+.gd-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--gd-border-width) var(--gd-color-border-interactive);
+  pointer-events: none;
+}
+
+.gd-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gd-avatar__fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}

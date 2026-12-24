@@ -1,0 +1,101 @@
+/* Toggle and ToggleGroup. Pressed state uses the hover surface plus a stronger ring,
+   so it reads without relying on color alone. */
+
+.gd-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: calc(36px * var(--gd-density));
+  min-width: calc(36px * var(--gd-density));
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--gd-radius-base);
+  background: transparent;
+  color: var(--gd-color-fg-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--gd-duration-fast) var(--gd-ease-out), color var(--gd-duration-fast) var(--gd-ease-out);
+}
+
+.gd-toggle--sm {
+  height: calc(32px * var(--gd-density));
+  min-width: calc(32px * var(--gd-density));
+  font-size: 13px;
+}
+
+.gd-toggle--outline {
+  background: var(--gd-finish-chrome) var(--gd-color-surface);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong), var(--gd-finish-edge);
+  color: var(--gd-color-fg);
+}
+
+@media (hover: hover) {
+  .gd-toggle:hover:not([data-disabled]) {
+    background-color: var(--gd-color-hover);
+    color: var(--gd-color-fg);
+  }
+}
+
+.gd-toggle[aria-pressed="true"] {
+  background-color: var(--gd-color-hover);
+  background-image: var(--gd-finish-chrome-pressed);
+  color: var(--gd-color-fg);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-fg-muted), var(--gd-finish-well);
+}
+
+.gd-toggle:focus-visible {
+  outline: 2px solid var(--gd-color-ring);
+  outline-offset: 2px;
+}
+
+.gd-toggle[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gd-toggle-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.gd-toggle-group--joined {
+  gap: 0;
+  overflow: hidden;
+  border-radius: var(--gd-radius-base);
+  background: var(--gd-finish-chrome) var(--gd-color-surface);
+  box-shadow: 0 0 0 var(--gd-border-width) var(--gd-color-border-strong), var(--gd-finish-edge);
+}
+
+.gd-toggle-group--joined .gd-toggle {
+  height: calc(32px * var(--gd-density));
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--gd-color-fg);
+}
+
+.gd-toggle-group--joined .gd-toggle[aria-pressed="true"] {
+  background-color: var(--gd-color-accent);
+  background-image: none;
+  box-shadow: var(--gd-finish-pressed);
+  color: var(--gd-color-accent-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-toggle {
+    transition: none;
+  }
+}
+
+.gd-toggle-group--joined .gd-toggle + .gd-toggle {
+  border-inline-start: var(--gd-border-width) solid var(--gd-color-border-interactive);
+}
+.gd-toggle-group--joined .gd-toggle:focus-visible {
+  outline-offset: -3px;
+  outline-color: currentColor;
+}
+@media (pointer: coarse) { .gd-toggle, .gd-toggle-group--joined .gd-toggle { height: 44px; } }

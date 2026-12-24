@@ -1,0 +1,47 @@
+{
+  "radius": {
+    "none": { "$value": "0px", "$type": "dimension" },
+    "sm": { "$value": "0.375rem", "$type": "dimension" },
+    "md": { "$value": "0.5rem", "$type": "dimension" },
+    "lg": { "$value": "0.75rem", "$type": "dimension" },
+    "full": { "$value": "9999px", "$type": "dimension" },
+    "base": { "$value": "{radius.md}", "$type": "dimension" }
+  },
+  "font": {
+    "sans": {
+      "$value": "\"Commissioner Variable\", \"Lucida Grande\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "$type": "fontFamily"
+    },
+    "mono": {
+      "$value": "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+      "$type": "fontFamily"
+    }
+  },
+  "space": {
+    "4": { "$value": "1rem", "$type": "dimension" }
+  },
+  "density": { "$value": "1", "$type": "number" },
+  "border": {
+    "width": { "$value": "1px", "$type": "dimension" }
+  },
+  "z": {
+    "base": { "$value": "0", "$type": "number" },
+    "sticky": { "$value": "20", "$type": "number" },
+    "modal": { "$value": "50", "$type": "number" },
+    "dropdown": { "$value": "70", "$type": "number" },
+    "tooltip": { "$value": "80", "$type": "number" },
+    "toast": { "$value": "90", "$type": "number" }
+  },
+  "duration": {
+    "fast": { "$value": "140ms", "$type": "duration" },
+    "normal": { "$value": "220ms", "$type": "duration" },
+    "base": { "$value": "200ms", "$type": "duration" }
+  },
+  "ease": {
+    "out": { "$value": "cubic-bezier(0.16, 1, 0.3, 1)", "$type": "cubicBezier" },
+    "emphasized": { "$value": "cubic-bezier(0.2, 0, 0, 1)", "$type": "cubicBezier" }
+  },
+  "easing": {
+    "out": { "$value": "cubic-bezier(0.2, 0, 0, 1)", "$type": "cubicBezier" }
+  }
+}

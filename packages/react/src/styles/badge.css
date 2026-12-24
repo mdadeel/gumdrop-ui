@@ -1,0 +1,46 @@
+/* Badge. Pill-shaped by default, with a 1px ring rather than a fill for neutral and outline. */
+
+.gd-badge {
+  --gd-badge-bg: var(--gd-color-hover);
+  --gd-badge-fg: var(--gd-color-fg);
+  --gd-badge-ring: var(--gd-color-border);
+  --gd-badge-image: var(--gd-finish-chrome);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--gd-radius-full);
+  background-color: var(--gd-badge-bg);
+  background-image: var(--gd-badge-image);
+  color: var(--gd-badge-fg);
+  box-shadow: inset 0 0 0 var(--gd-border-width) var(--gd-badge-ring);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.gd-badge--accent {
+  --gd-badge-bg: var(--gd-color-accent);
+  --gd-badge-fg: var(--gd-color-accent-fg);
+  --gd-badge-ring: rgb(0 0 0 / 0.2);
+  --gd-badge-image: none;
+}
+
+.gd-badge--outline {
+  --gd-badge-bg: transparent;
+  --gd-badge-image: none;
+  --gd-badge-fg: var(--gd-color-fg-muted);
+  --gd-badge-ring: var(--gd-color-border-strong);
+}
+
+.gd-badge--danger {
+  --gd-badge-bg: var(--gd-color-danger);
+  --gd-badge-fg: var(--gd-color-danger-fg);
+  --gd-badge-ring: rgb(0 0 0 / 0.2);
+  --gd-badge-image: none;
+}
