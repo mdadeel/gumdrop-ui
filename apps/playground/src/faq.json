@@ -18,5 +18,21 @@
   {
     "question": "Are the components accessible?",
     "answer": "They are built on Base UI, which handles focus, keyboard and screen reader behavior. Default colors are tested against WCAG AA. Test your own theme and content too."
+  },
+  {
+    "question": "Is Gumdrop free to use?",
+    "answer": "Yes. Gumdrop is open source under the MIT license, so you can use it in personal and commercial projects."
+  },
+  {
+    "question": "Does Gumdrop work with Next.js?",
+    "answer": "Yes. Every component file starts with \"use client\", so you can import components straight into server pages. Gumdrop also works in Vite and any other React 18.2 or newer setup."
+  },
+  {
+    "question": "How do I switch Gumdrop to dark mode?",
+    "answer": "Pass theme=\"dark\" to GumdropProvider, or put class=\"dark\" on your html element. Without either, Gumdrop follows the visitor's system setting."
+  },
+  {
+    "question": "How is Gumdrop different from shadcn/ui?",
+    "answer": "Both let you copy component source into your project with the shadcn CLI. Gumdrop uses plain CSS instead of Tailwind classes and ships a distinctive glossy finish with built-in color, corner, finish and density settings."
   }
 ]

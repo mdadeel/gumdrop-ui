@@ -48,6 +48,17 @@ test("generates crawlable, unique pages and an absolute sitemap for a configured
     }
     assert.match(sitemap, /<loc>https:\/\/ui\.example\.com\/components\/button\/<\/loc>/);
     assert.match(robots, /Sitemap: https:\/\/ui\.example\.com\/sitemap\.xml/);
+    for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) assert.match(robots, new RegExp(`User-agent: ${bot}\\nAllow: /`));
+    assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+    const faqPage = graph["@graph"].find((entry) => entry["@type"] === "FAQPage");
+    const faq = JSON.parse(await readFile(new URL("../src/faq.json", import.meta.url), "utf8"));
+    assert.equal(faqPage.mainEntity.length, faq.length);
+    assert.match(button, /How do I install the Button component\?/);
+    const llms = await readFile(path.join(dir, "llms.txt"), "utf8");
+    assert.match(llms, /^# Gumdrop\n\n> /);
+    assert.ok(llms.includes("(https://ui.example.com/components/button/)"));
+    assert.match(await readFile(path.join(dir, "llms-full.txt"), "utf8"), /### Is Gumdrop free to use\?/);
+    assert.match(guide, /"@type":"HowTo"/);
     assert.match(await readFile(path.join(dir, "404.html"), "utf8"), /noindex, follow/);
     assert.match(button, /src="\/assets\/app\.js"/);
   } finally { await rm(dir, { recursive: true, force: true }); }
@@ -57,6 +68,7 @@ test("does not invent an origin or publish an invalid sitemap", async () => {
   const dir = await fixture();
   try {
     await generateSeo({ distDir: dir, siteUrl: "" });
+    await assert.rejects(readFile(path.join(dir, "llms.txt"), "utf8"), { code: "ENOENT" });
     const button = await readFile(path.join(dir, "components/button/index.html"), "utf8");
     assert.doesNotMatch(button, /rel="canonical"|property="og:url"/);
     assert.doesNotMatch(await readFile(path.join(dir, "robots.txt"), "utf8"), /Sitemap:/);

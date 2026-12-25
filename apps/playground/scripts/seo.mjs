@@ -5,6 +5,11 @@ import { fileURLToPath } from "node:url";
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(await readFile(path.join(appDir, "src/catalog.json"), "utf8"));
 const faq = JSON.parse(await readFile(path.join(appDir, "src/faq.json"), "utf8"));
+/** Used when SITE_URL is not set, so every deploy gets canonical URLs, a sitemap and llms.txt. */
+const defaultSite = "https://gumdrop-ui.mdadeel125.workers.dev";
+const repo = "https://github.com/mdadeel/gumdrop-ui";
+const aiBots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot"];
+const today = new Date().toISOString().slice(0, 10);
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
 /** SITE_URL must be the origin where this root-hosted build is deployed. */
@@ -50,8 +55,15 @@ function seoHead(page, origin) {
     const graph = [{ "@type": "WebPage", "@id": canonical, url: canonical, name: page.title, description: page.description, isPartOf: { "@id": `${origin}/#website` } }];
     if (page.kind === "home") {
       graph.push({ "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: "Gumdrop", description: page.description });
-      graph.push({ "@type": "SoftwareSourceCode", name: "Gumdrop", description: page.description, url: "https://github.com/mdadeel/gumdrop-ui", codeRepository: "https://github.com/mdadeel/gumdrop-ui", programmingLanguage: "TypeScript", runtimePlatform: "React" });
+      graph.push({ "@type": "SoftwareSourceCode", "@id": `${origin}/#code`, name: "Gumdrop", description: page.description, url: repo, codeRepository: repo, programmingLanguage: "TypeScript", runtimePlatform: "React", license: "https://opensource.org/license/mit", author: { "@type": "Person", name: "mdadeel", url: "https://github.com/mdadeel" } });
+      graph.push({ "@type": "FAQPage", mainEntity: faq.map((entry) => ({ "@type": "Question", name: entry.question, acceptedAnswer: { "@type": "Answer", text: entry.answer } })) });
     }
+    if (page.kind === "guide") graph.push({ "@type": "HowTo", name: "Install Gumdrop React components", step: [
+      { "@type": "HowToStep", name: "Add components as source", text: `Run npx shadcn@latest add ${origin}/r/button.json in a React project that has a components.json.` },
+      { "@type": "HowToStep", name: "Or install the package", text: `Run npm install ${origin}/gumdrop-react.tgz, then import @gumdrop-ui/react/styles.css once.` },
+      { "@type": "HowToStep", name: "Wrap your app", text: "Wrap your app in GumdropProvider and set accent, radius, finish, density and theme." },
+    ] });
+    if (page.kind === "component") graph.push({ "@type": "SoftwareSourceCode", name: `Gumdrop ${page.item.title}`, description: page.item.description, codeRepository: repo, programmingLanguage: "TypeScript", runtimePlatform: "React", isPartOf: { "@id": `${origin}/#code` } });
     if (page.kind === "component") graph.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Components", item: `${origin}/` }, { "@type": "ListItem", position: 2, name: page.item.title, item: canonical }] });
     const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
     lines.push(`<script type="application/ld+json">${json}</script>`);
@@ -60,6 +72,19 @@ function seoHead(page, origin) {
 }
 
 const list = (items) => `<ul class="seo-list">${items.map((item) => `<li><a href="/components/${escapeHtml(item.id)}/">${escapeHtml(item.title)}</a><span>${escapeHtml(item.description)}</span></li>`).join("\n")}</ul>`;
+
+/** A short, link-first summary for AI assistants (llmstxt.org). */
+function llmsTxt(origin) {
+  const links = (items) => items.map((item) => `- [${item.title}](${origin}/components/${item.id}/): ${item.description}`).join("\n");
+  return `# Gumdrop\n\n> Gumdrop is an open source (MIT) React component library with a glossy, retro desktop finish. Copy components as source with the shadcn CLI or install the package. It uses plain CSS, not Tailwind classes. Color, corners, finish, density, typeface and light or dark mode are set on one provider.\n\n## Start here\n\n- [Install](${origin}/getting-started/): both install routes, dark mode, Next.js and fonts\n- [Themes](${origin}/playground/): try every setting and copy the theme as React or CSS\n- [Blocks](${origin}/blocks/): finished interface pieces\n- [Source code](${repo}): MIT licensed\n- [Full text of this site](${origin}/llms-full.txt)\n\n## Components\n\n${links(catalog.filter((item) => kindOf(item) === "component"))}\n\n## Blocks\n\n${links(catalog.filter((item) => kindOf(item) === "block"))}\n`;
+}
+
+/** Every question and component in one file, so an assistant needs no further requests. */
+function llmsFull(origin) {
+  const answers = faq.map((entry) => `### ${entry.question}\n\n${entry.answer}`).join("\n\n");
+  const parts = catalog.map((item) => `### ${item.title}\n\n${item.description} ${item.guidance}\n\nPage: ${origin}/components/${item.id}/\n\nInstall: npx shadcn@latest add ${origin}/r/${item.id}.json`).join("\n\n");
+  return `# Gumdrop\n\n${llmsTxt(origin).split("\n\n")[1]}\n\n## Install\n\nAs source: npx shadcn@latest add ${origin}/r/button.json\n\nAs a package: npm install ${origin}/gumdrop-react.tgz, then import "@gumdrop-ui/react/styles.css" once and wrap your app in GumdropProvider.\n\n## Questions\n\n${answers}\n\n## Components and blocks\n\n${parts}\n`;
+}
 
 /** What crawlers and visitors without JavaScript get. React replaces it on load. */
 async function fallbackContent(page, origin) {
@@ -71,7 +96,7 @@ async function fallbackContent(page, origin) {
   } else if (page.kind === "component") {
     const item = page.item;
     const source = await readFile(path.join(appDir, "src/examples", `${item.id}.tsx`), "utf8");
-    content = `<h1>${escapeHtml(item.title)}</h1><p>${escapeHtml(item.description)}</p><h2>Install</h2>${add(item.id)}<p><a href="/getting-started/">See every way to install</a></p><h2>Usage</h2><p>${escapeHtml(item.guidance)}</p><h2>Example source</h2><pre><code>${escapeHtml(source)}</code></pre>`;
+    content = `<h1>${escapeHtml(item.title)}</h1><p>${escapeHtml(item.description)}</p><h2>How do I install the ${escapeHtml(item.title)} component?</h2>${add(item.id)}<p><a href="/getting-started/">See every way to install</a></p><h2>How do I use ${escapeHtml(item.title)}?</h2><p>${escapeHtml(item.guidance)}</p><h2>Example source</h2><pre><code>${escapeHtml(source)}</code></pre>`;
   } else if (page.kind === "guide") {
     content = `<h1>Install</h1><h2>Copy the source</h2><p>Works in any React project with a components.json.</p>${add("button")}<h2>Use the package</h2>${origin ? `<pre><code>npm install ${escapeHtml(origin)}/gumdrop-react.tgz</code></pre>` : ""}<p>Import <code>@gumdrop-ui/react/styles.css</code> once and wrap your app in <code>GumdropProvider</code>.</p><h2>Work on Gumdrop itself</h2><pre><code>git clone https://github.com/mdadeel/gumdrop-ui.git\ncd gumdrop-ui\npnpm install\npnpm dev</code></pre>`;
   } else if (page.kind === "playground") {
@@ -84,7 +109,7 @@ async function fallbackContent(page, origin) {
 
 const fallbackStyle = `<style>.seo-fallback{font:16px/1.6 system-ui,sans-serif;max-width:1100px;margin:auto;padding:24px}.seo-fallback header{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.seo-fallback nav{display:flex;gap:16px;flex-wrap:wrap}.seo-brand{font-weight:700;text-decoration:none}.seo-fallback main{padding:36px 0}.seo-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;list-style:none;padding:0}.seo-list a,.seo-list span{display:block}.seo-fallback pre{overflow:auto}</style>`;
 
-export async function generateSeo({ distDir = path.join(appDir, "dist"), siteUrl = process.env.SITE_URL } = {}) {
+export async function generateSeo({ distDir = path.join(appDir, "dist"), siteUrl = process.env.SITE_URL ?? defaultSite } = {}) {
   const origin = normalizeSiteUrl(siteUrl);
   const template = await readFile(path.join(distDir, "index.html"), "utf8");
   if (!template.includes("<!--seo:start-->") || !template.includes('<div id="root"></div>')) throw new Error("Built HTML does not contain SEO placeholders");
@@ -97,9 +122,12 @@ export async function generateSeo({ distDir = path.join(appDir, "dist"), siteUrl
   }
   const notFound = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow"><title>Page not found: Gumdrop</title></head><body><main><h1>Page not found</h1><p>That page does not exist.</p><a href="/">Browse the components</a></main></body></html>';
   await writeFile(path.join(distDir, "404.html"), notFound);
-  await writeFile(path.join(distDir, "robots.txt"), `User-agent: *\nAllow: /\n${origin ? `Sitemap: ${origin}/sitemap.xml\n` : ""}`);
+  const rules = ["*", ...aiBots].map((bot) => `User-agent: ${bot}\nAllow: /\n`).join("\n");
+  await writeFile(path.join(distDir, "robots.txt"), `${rules}${origin ? `\nSitemap: ${origin}/sitemap.xml\n` : ""}`);
   if (origin) {
-    const urls = pages.map((page) => `  <url><loc>${escapeHtml(`${origin}${page.url}`)}</loc></url>`).join("\n");
+    const urls = pages.map((page) => `  <url><loc>${escapeHtml(`${origin}${page.url}`)}</loc><lastmod>${today}</lastmod></url>`).join("\n");
+    await writeFile(path.join(distDir, "llms.txt"), llmsTxt(origin));
+    await writeFile(path.join(distDir, "llms-full.txt"), llmsFull(origin));
     await writeFile(path.join(distDir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   } else {
     await rm(path.join(distDir, "sitemap.xml"), { force: true });
