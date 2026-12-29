@@ -1,4 +1,11 @@
-import { forwardRef, useId, useState, type ComponentPropsWithoutRef, type KeyboardEvent } from "react";
+import {
+  forwardRef,
+  useId,
+  useRef,
+  useState,
+  type ComponentPropsWithoutRef,
+  type KeyboardEvent,
+} from "react";
 import { cn } from "../../lib/cn";
 
 type RatingBaseProps = Omit<ComponentPropsWithoutRef<"div">, "onChange">;
@@ -18,7 +25,8 @@ export interface RatingProps extends RatingBaseProps {
 
 /**
  * A star rating input. Renders `max` star buttons as a single radiogroup.
- * Arrow keys move the selection; Enter or click selects a value.
+ * Arrow keys move the selection and focus with it; Enter or click selects a value.
+ * Only the selected star is checked; the fill shows every star up to it.
  */
 export const Rating = forwardRef<HTMLDivElement, RatingProps>(
   function Rating({ value, defaultValue = 0, onChange, max = 5, readOnly = false, className, ...props }, ref) {
@@ -27,6 +35,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(
     const currentValue = isControlled ? value : uncontrolledValue;
     const generatedId = useId().replace(/:/g, "");
     const radiogroupId = `gd-rating-${generatedId}`;
+    const starRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
     const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
       if (readOnly) return;
@@ -34,10 +43,12 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(
       let newValue = currentValue;
       switch (e.key) {
         case "ArrowRight":
+        case "ArrowUp":
           e.preventDefault();
           newValue = Math.min(currentValue + 1, max);
           break;
         case "ArrowLeft":
+        case "ArrowDown":
           e.preventDefault();
           newValue = Math.max(currentValue - 1, 0);
           break;
@@ -62,6 +73,9 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(
         setUncontrolledValue(newValue);
       }
       onChange?.(newValue);
+      // Roving tabindex: focus follows the selection, so the new value is
+      // announced and stays the tab stop. Value 0 keeps the first star.
+      starRefs.current[Math.max(newValue, 1) - 1]?.focus();
     };
 
     const handleClick = (index: number) => {
@@ -80,11 +94,14 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(
       return (
         <button
           key={i}
+          ref={(node) => {
+            starRefs.current[i] = node;
+          }}
           type="button"
           role="radio"
           id={`${radiogroupId}-star-${i}`}
           name={radiogroupId}
-          aria-checked={isFilled}
+          aria-checked={starIndex === currentValue}
           aria-label={`${starIndex} star${starIndex > 1 ? "s" : ""}`}
           aria-posinset={starIndex}
           aria-setsize={max}
