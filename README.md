@@ -59,6 +59,8 @@ docs/             Plans and decisions. Start with REDESIGN.md
 
 ## Development
 
+Requirements: Node.js 20.19 or newer, and pnpm 9.15.9 (run `corepack enable` once and the version in `package.json` is used).
+
 ```bash
 pnpm install       # Install monorepo dependencies
 pnpm dev           # Build library packages and start the website
@@ -78,4 +80,4 @@ For security vulnerability reporting, please review our [Security Policy](SECURI
 
 ## License
 
-MIT License © Gumdrop Contributors.
+MIT License © 2026 Shahnawas Adeel. See [LICENSE](LICENSE).

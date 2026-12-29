@@ -8,16 +8,17 @@ By participating in this project, you agree to abide by our [Code of Conduct](CO
 
 ## Getting Started
 
-1. Fork and clone the repository.
-2. Install dependencies using pnpm:
+1. Install Node.js 20.19 or newer and run `corepack enable`, so pnpm 9.15.9 from `package.json` is used.
+2. Fork and clone the repository.
+3. Install dependencies using pnpm:
    ```bash
    pnpm install
    ```
-3. Start the development playground:
+4. Start the development playground:
    ```bash
    pnpm dev
    ```
-4. Run the test suite:
+5. Run the test suite:
    ```bash
    pnpm test
    ```
@@ -35,6 +36,10 @@ By participating in this project, you agree to abide by our [Code of Conduct](CO
 
 ## Submitting Pull Requests
 
-1. Open an issue describing the bug or feature proposal.
+1. Open an issue describing the bug or feature proposal (use the bug or feature template).
 2. Ensure all tests, type checks, and linters pass cleanly.
 3. Submit a pull request with a clear description of changes.
+
+## Dependency overrides
+
+`package.json` has a few `pnpm.overrides` entries (`cross-spawn`, `undici`, `minimatch`, `semver`, `esbuild`). Each one forces a newer, patched release of a transitive dependency that another package still requests at an older range. When Dependabot updates the parent packages, check with `pnpm why <package>` whether the parent now depends on a patched version; if it does, remove the override, run `pnpm install` and confirm `pnpm audit --prod` is still clean.
