@@ -72,6 +72,7 @@ export function ComponentPage({ item }: { item: Item }) {
               {!isPattern && <TabsTab value="source">Component source</TabsTab>}
             </TabsList>
             {playable && <TabsPanel value="customize"><Customizer playable={playable} /></TabsPanel>}
+            {/* eslint-disable-next-line react-hooks/static-components -- exampleFor returns a module-level component from an eager import.meta.glob, so it is the same component on every render. */}
             <TabsPanel value="example"><div className="stage stage--live"><div className="stage__inner"><Example /></div></div></TabsPanel>
             <TabsPanel value="code"><Code code={exampleSource(item.id)} title={`${item.title} example source`} /></TabsPanel>
             {!isPattern && <TabsPanel value="source"><LibrarySource item={item} /></TabsPanel>}

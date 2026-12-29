@@ -14,13 +14,29 @@ overrides:
 
 importers:
 
-  .: {}
+  .:
+    devDependencies:
+      '@eslint/js':
+        specifier: ^9.39.5
+        version: 9.39.5
+      eslint:
+        specifier: ^9.39.5
+        version: 9.39.5
+      eslint-plugin-jsx-a11y:
+        specifier: ^6.10.2
+        version: 6.10.2(eslint@9.39.5)
+      eslint-plugin-react-hooks:
+        specifier: ^7.1.1
+        version: 7.1.1(eslint@9.39.5)
+      globals:
+        specifier: ^17.13.0
+        version: 17.13.0
+      typescript-eslint:
+        specifier: ^8.71.1
+        version: 8.71.1(eslint@9.39.5)(typescript@5.9.3)
 
   apps/playground:
     dependencies:
-      '@gumdrop-ui/react':
-        specifier: workspace:*
-        version: link:../../packages/react
       '@fontsource-variable/commissioner':
         specifier: ^5.3.1
         version: 5.3.1
@@ -30,6 +46,9 @@ importers:
       '@fontsource/geist-mono':
         specifier: ^5.3.0
         version: 5.3.0
+      '@gumdrop-ui/react':
+        specifier: workspace:*
+        version: link:../../packages/react
       prism-react-renderer:
         specifier: ^2.4.1
         version: 2.4.1(react@19.3.0)
@@ -83,9 +102,6 @@ importers:
       '@gumdrop-ui/tokens':
         specifier: workspace:*
         version: link:../tokens
-      '@eslint/js':
-        specifier: ^9.39.5
-        version: 9.39.5
       '@testing-library/dom':
         specifier: ^10.4.2
         version: 10.4.2
@@ -107,18 +123,6 @@ importers:
       axe-core:
         specifier: ^4.14.0
         version: 4.14.0
-      eslint:
-        specifier: ^9.39.5
-        version: 9.39.5
-      eslint-plugin-jsx-a11y:
-        specifier: ^6.10.2
-        version: 6.10.2(eslint@9.39.5)
-      eslint-plugin-react-hooks:
-        specifier: ^7.1.1
-        version: 7.1.1(eslint@9.39.5)
-      globals:
-        specifier: ^17.13.0
-        version: 17.13.0
       jsdom:
         specifier: ^30.1.2
         version: 30.1.2
@@ -134,9 +138,6 @@ importers:
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
-      typescript-eslint:
-        specifier: ^8.71.1
-        version: 8.71.1(eslint@9.39.5)(typescript@5.9.3)
       vitest:
         specifier: ^5.0.3
         version: 5.0.3(jsdom@30.1.2)(vite@8.4.5(esbuild@0.28.2))

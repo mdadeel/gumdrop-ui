@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
-import { defaultPreviewTheme, readPreviewTheme, themeAsCss, themeAsReact, themeStorageKey } from "./previewTheme";
+import { defaultAccent, defaultPreviewTheme, readPreviewTheme, themeAsCss, themeAsReact, themeStorageKey } from "./previewTheme";
 
 beforeEach(() => { localStorage.clear(); window.history.replaceState(null, "", "/playground/"); });
 afterEach(() => { cleanup(); localStorage.clear(); window.history.replaceState(null, "", "/"); });
@@ -48,3 +48,13 @@ it("exports only what differs from the defaults", () => {
   expect(themeAsCss(theme)).toContain("--gd-color-accent: #7446b8;");
   expect(themeAsCss(theme)).toContain('data-finish="flat"');
 });
+
+it("keeps the hex field in step with the accent picked elsewhere and with reset", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  const hex = await screen.findByRole("textbox", { name: "Hex value" });
+  await user.click(screen.getByRole("button", { name: "Grape" }));
+  expect(hex).toHaveValue("#7446b8");
+  await user.click(screen.getByRole("button", { name: "Reset theme" }));
+  expect(hex).toHaveValue(defaultAccent);
+}, 30_000);

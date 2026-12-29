@@ -66,7 +66,7 @@ pnpm install       # Install monorepo dependencies
 pnpm dev           # Build library packages and start the website
 pnpm build         # Production build (tokens, ESM/CJS library, playground)
 pnpm test          # Run unit and accessibility tests (Vitest + Testing Library)
-pnpm lint          # Run ESLint across packages
+pnpm lint          # Run ESLint over the library, the website and the build scripts
 pnpm typecheck     # Verify strict TypeScript types across workspaces
 ```
 
