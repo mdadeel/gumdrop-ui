@@ -18,6 +18,7 @@ By participating in this project, you agree to abide by our [Code of Conduct](CO
    ```bash
    pnpm dev
    ```
+   It listens on `http://localhost:5173` only. To open it from another device or through a proxy, set `GUMDROP_DEV_HOST` and `GUMDROP_ALLOWED_HOSTS` (see `.env.example`).
 5. Run the test suite:
    ```bash
    pnpm test
