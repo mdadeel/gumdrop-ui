@@ -30,4 +30,20 @@ describe("Textarea", () => {
     expect(el).toHaveAttribute("aria-invalid", "true");
     expect(el).toHaveAccessibleDescription("Too short");
   });
+
+  it("keeps the Field's description and error when the consumer adds aria-describedby", () => {
+    render(
+      <>
+        <p id="bio-hint">Markdown is supported.</p>
+        <Field label="Bio" description="Shown on your profile." error="Too short">
+          <Textarea aria-describedby="bio-hint" />
+        </Field>
+      </>,
+    );
+    const el = screen.getByLabelText("Bio");
+    const ids = el.getAttribute("aria-describedby")?.split(" ") ?? [];
+    expect(ids[0]).toBe("bio-hint");
+    expect(ids).toHaveLength(3);
+    expect(el).toHaveAccessibleDescription("Markdown is supported. Shown on your profile. Too short");
+  });
 });

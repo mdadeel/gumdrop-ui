@@ -12,13 +12,13 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
  * id, description, and error wiring automatically.
  */
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
-  { invalid, className, id, ...props },
+  { invalid, className, id, "aria-describedby": describedByProp, ...props },
   ref,
 ) {
   const field = useFieldContext();
   const isInvalid = invalid ?? field?.invalid ?? false;
   const describedBy =
-    [props["aria-describedby"], field?.descriptionId, field?.errorId].filter(Boolean).join(" ") ||
+    [describedByProp, field?.descriptionId, field?.errorId].filter(Boolean).join(" ") ||
     undefined;
 
   return (
