@@ -70,6 +70,8 @@ pnpm lint          # Run ESLint over the library, the website and the build scri
 pnpm typecheck     # Verify strict TypeScript types across workspaces
 ```
 
+`pnpm typecheck` and `pnpm test` build the library and the site's generated prop tables first when they are missing, so both work on a fresh clone. After changing the library, run `pnpm build` (or keep `pnpm dev` running) so the site sees the change.
+
 ## Contributing
 
 Please read our [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before submitting pull requests.
