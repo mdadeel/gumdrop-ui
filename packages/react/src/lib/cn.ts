@@ -1,5 +1,4 @@
 export type ClassValue = string | false | null | undefined;
-export type StaticClass<T extends string = string> = T;
 
 /**
  * Joins class names, skipping falsy values.
@@ -8,5 +7,3 @@ export type StaticClass<T extends string = string> = T;
 export function cn(...inputs: ClassValue[]): string {
   return inputs.filter(Boolean).join(" ");
 }
-
-export const cx = cn;

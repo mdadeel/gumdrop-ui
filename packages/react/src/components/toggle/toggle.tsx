@@ -1,11 +1,8 @@
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
-import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef, type ElementType } from "react";
+import { forwardRef, type ComponentRef } from "react";
 import { cn } from "../../lib/cn";
-
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
+import type { StaticClass } from "../../lib/types";
 
 export type ToggleVariant = "default" | "outline";
 export type ToggleSize = "sm" | "md";

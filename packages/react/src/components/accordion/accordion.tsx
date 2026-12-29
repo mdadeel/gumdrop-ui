@@ -1,15 +1,7 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
-import {
-  forwardRef,
-  type ComponentPropsWithoutRef,
-  type ComponentRef,
-  type ElementType,
-} from "react";
+import { forwardRef, type ComponentRef } from "react";
 import { cn } from "../../lib/cn";
-
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
+import type { StaticClass } from "../../lib/types";
 
 /**
  * Stacked, collapsible sections. Each item needs a unique `value`.

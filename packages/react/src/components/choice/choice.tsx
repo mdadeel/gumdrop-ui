@@ -1,20 +1,9 @@
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
-import {
-  forwardRef,
-  useId,
-  type ComponentPropsWithoutRef,
-  type ComponentRef,
-  type ElementType,
-  type ReactNode,
-} from "react";
+import { forwardRef, useId, type ComponentRef, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import type { StaticClass } from "../../lib/types";
 import { useFieldContext } from "../field/field";
-
-/** Base UI props with a plain-string className (we merge classes ourselves). */
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
 
 interface ChoiceLabelProps {
   label?: ReactNode;

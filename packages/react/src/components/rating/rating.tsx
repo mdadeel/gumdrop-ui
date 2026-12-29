@@ -95,11 +95,6 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(
           className={cn("gd-rating__star", isFilled && "gd-rating__star--filled")}
           onClick={() => handleClick(i)}
           onKeyDown={(e) => handleKeyDown(e, i)}
-          onMouseEnter={() => {
-            if (!readOnly) {
-              // We could track hover state here if needed, but CSS handles it
-            }
-          }}
         >
           <svg
             className="gd-rating__star-icon"

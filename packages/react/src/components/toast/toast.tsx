@@ -31,7 +31,7 @@ export const useToast = BaseToast.useToastManager<ToastData>;
 
 /**
  * Renders the toast viewport. Mount `ToastProvider` once near the root of the
- * app, inside an GumdropProvider so toasts pick up the theme.
+ * app, inside a GumdropProvider so toasts pick up the theme.
  */
 export function ToastProvider({
   children,

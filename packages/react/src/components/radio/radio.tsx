@@ -1,19 +1,9 @@
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
-import {
-  forwardRef,
-  useId,
-  type ComponentPropsWithoutRef,
-  type ComponentRef,
-  type ElementType,
-  type ReactNode,
-} from "react";
+import { forwardRef, useId, type ComponentRef, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import type { StaticClass } from "../../lib/types";
 import { useFieldContext } from "../field/field";
-
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
 
 export interface RadioGroupProps extends StaticClass<typeof BaseRadioGroup> {
   /** Marks the radio group invalid. Inside a Field, this is inherited. */

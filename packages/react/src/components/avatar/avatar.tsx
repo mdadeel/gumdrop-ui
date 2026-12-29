@@ -1,15 +1,7 @@
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
-import {
-  forwardRef,
-  type ComponentPropsWithoutRef,
-  type ComponentRef,
-  type ElementType,
-} from "react";
+import { forwardRef, type ComponentRef } from "react";
 import { cn } from "../../lib/cn";
-
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
+import type { StaticClass } from "../../lib/types";
 
 export type AvatarSize = "sm" | "md" | "lg";
 

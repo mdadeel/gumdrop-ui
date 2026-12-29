@@ -1,11 +1,8 @@
 import { Slider as BaseSlider } from "@base-ui/react/slider";
-import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef, type ElementType } from "react";
+import { forwardRef, type ComponentRef } from "react";
 import { cn } from "../../lib/cn";
+import type { StaticClass } from "../../lib/types";
 import { useFieldContext } from "../field/field";
-
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
 
 export interface SliderProps extends StaticClass<typeof BaseSlider.Root> {
   /** Visible label and accessible name for the slider thumb(s). */
