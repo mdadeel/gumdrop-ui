@@ -12,9 +12,13 @@ updates:
           - "patch"
     ignore:
       # Major migrations are handled in dedicated PRs with compatibility testing.
-      - dependency-name: "zod"
-        update-types: ["version-update:semver-major"]
+      # @eslint/js and typescript-eslint follow the ESLint major, so they move
+      # together with it instead of in a PR of their own.
       - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript-eslint"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
