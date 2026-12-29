@@ -20,8 +20,9 @@ export interface NumberInputProps
 
 /**
  * Numeric input with increment/decrement steppers. The steppers clamp to
- * min/max and disable at the bounds. Inside a <Field>, it gets the same id,
- * description, and error wiring as Input.
+ * min/max and disable at the bounds, and when the input is disabled or
+ * read-only. Inside a <Field>, it gets the same id, description, and error
+ * wiring as Input.
  */
 export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function NumberInput(
   {
@@ -88,8 +89,10 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   const shown = liveValue();
   const atMin = min !== undefined && shown <= min;
   const atMax = max !== undefined && shown >= max;
-  const canDecrement = !atMin;
-  const canIncrement = !atMax;
+  // disabled and readOnly reach the <input> through props; the steppers must honour them too.
+  const locked = Boolean(props.disabled || props.readOnly);
+  const canDecrement = !atMin && !locked;
+  const canIncrement = !atMax && !locked;
 
   const isInvalid = invalid ?? field?.invalid ?? false;
 
