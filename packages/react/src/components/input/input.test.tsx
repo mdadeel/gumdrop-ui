@@ -51,4 +51,22 @@ describe("Input", () => {
     const results = await axe.run(container, { rules: { "color-contrast": { enabled: false } } });
     expect(results.violations.map((v) => v.id)).toEqual([]);
   });
+
+  it("keeps the Field's description and error when the consumer adds aria-describedby", () => {
+    render(
+      <>
+        <p id="email-hint">Work address preferred.</p>
+        <Field label="Email" description="We never share it." error="Enter a valid email address.">
+          <Input type="email" aria-describedby="email-hint" />
+        </Field>
+      </>,
+    );
+    const input = screen.getByLabelText("Email");
+    const ids = input.getAttribute("aria-describedby")?.split(" ") ?? [];
+    expect(ids[0]).toBe("email-hint");
+    expect(ids).toHaveLength(3);
+    expect(input).toHaveAccessibleDescription(
+      "Work address preferred. We never share it. Enter a valid email address.",
+    );
+  });
 });

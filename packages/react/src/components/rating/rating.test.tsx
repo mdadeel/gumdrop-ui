@@ -32,12 +32,62 @@ describe("Rating", () => {
     expect(stars[4]).not.toHaveClass("gd-rating__star--filled");
   });
 
-  it("updates aria-checked on selection", () => {
+  it("marks only the selected star as checked", () => {
     render(<Rating defaultValue={2} max={5} />);
     const stars = screen.getAllByRole("radio", { name: /star/ });
-    expect(stars[0]).toHaveAttribute("aria-checked", "true");
+    expect(stars[0]).toHaveAttribute("aria-checked", "false");
     expect(stars[1]).toHaveAttribute("aria-checked", "true");
     expect(stars[2]).toHaveAttribute("aria-checked", "false");
+    expect(screen.getAllByRole("radio", { checked: true })).toHaveLength(1);
+    // The fill still shows every star up to the value.
+    expect(stars[0]).toHaveAttribute("data-filled");
+  });
+
+  it("has no checked star when the value is 0", () => {
+    render(<Rating max={5} />);
+    expect(screen.queryAllByRole("radio", { checked: true })).toHaveLength(0);
+  });
+
+  it("moves focus to the newly selected star with arrow keys", () => {
+    render(<Rating defaultValue={2} max={5} />);
+    const stars = screen.getAllByRole("radio", { name: /star/ });
+
+    stars[1].focus();
+    fireEvent.keyDown(stars[1], { key: "ArrowRight" });
+    expect(stars[2]).toHaveFocus();
+    expect(stars[2]).toHaveAttribute("aria-checked", "true");
+    expect(stars[2]).toHaveAttribute("tabindex", "0");
+
+    fireEvent.keyDown(stars[2], { key: "ArrowLeft" });
+    fireEvent.keyDown(document.activeElement!, { key: "ArrowLeft" });
+    expect(stars[0]).toHaveFocus();
+    expect(stars[0]).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("handles ArrowUp and ArrowDown like ArrowRight and ArrowLeft", () => {
+    const onChange = vi.fn();
+    render(<Rating defaultValue={3} max={5} onChange={onChange} />);
+    const stars = screen.getAllByRole("radio", { name: /star/ });
+
+    stars[2].focus();
+    fireEvent.keyDown(stars[2], { key: "ArrowUp" });
+    expect(onChange).toHaveBeenLastCalledWith(4);
+    expect(stars[3]).toHaveFocus();
+
+    fireEvent.keyDown(stars[3], { key: "ArrowDown" });
+    expect(onChange).toHaveBeenLastCalledWith(3);
+    expect(stars[2]).toHaveFocus();
+  });
+
+  it("moves focus on Home and End", () => {
+    render(<Rating defaultValue={3} max={5} />);
+    const stars = screen.getAllByRole("radio", { name: /star/ });
+
+    stars[2].focus();
+    fireEvent.keyDown(stars[2], { key: "End" });
+    expect(stars[4]).toHaveFocus();
+    fireEvent.keyDown(stars[4], { key: "Home" });
+    expect(stars[0]).toHaveFocus();
   });
 
   it("fires onChange and updates value on click (uncontrolled)", () => {

@@ -1,16 +1,8 @@
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import {
-  forwardRef,
-  type ComponentPropsWithoutRef,
-  type ComponentRef,
-  type ElementType,
-} from "react";
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef } from "react";
 import { cn } from "../../lib/cn";
+import type { StaticClass } from "../../lib/types";
 import { useGumdropRoot } from "../../provider/gumdrop-provider";
-
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
 
 /**
  * Action menu opened from a button. Arrow keys move through items, Escape

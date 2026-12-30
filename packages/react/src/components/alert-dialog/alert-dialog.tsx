@@ -1,16 +1,8 @@
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
-import {
-  forwardRef,
-  type ComponentPropsWithoutRef,
-  type ComponentRef,
-  type ElementType,
-} from "react";
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef } from "react";
 import { cn } from "../../lib/cn";
+import type { StaticClass } from "../../lib/types";
 import { useGumdropRoot } from "../../provider/gumdrop-provider";
-
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
 
 /**
  * Confirmation dialog for destructive or irreversible actions. Unlike Dialog,

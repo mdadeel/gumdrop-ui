@@ -117,4 +117,35 @@ describe("NumberInput", () => {
     const results = await axe.run(container, { rules: { "color-contrast": { enabled: false } } });
     expect(results.violations.map((v) => v.id)).toEqual([]);
   });
+
+  it("disables both steppers when the input is disabled", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <NumberInput aria-label="Quantity" defaultValue={3} disabled onValueChange={onValueChange} />,
+    );
+    const increment = screen.getByRole("button", { name: "Increment by 1" });
+    const decrement = screen.getByRole("button", { name: "Decrement by 1" });
+    expect(screen.getByRole("spinbutton", { name: "Quantity" })).toBeDisabled();
+    expect(increment).toBeDisabled();
+    expect(decrement).toBeDisabled();
+    await user.click(increment);
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("spinbutton", { name: "Quantity" })).toHaveValue(3);
+  });
+
+  it("disables both steppers when the input is read-only", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <NumberInput aria-label="Quantity" defaultValue={3} readOnly onValueChange={onValueChange} />,
+    );
+    const increment = screen.getByRole("button", { name: "Increment by 1" });
+    const decrement = screen.getByRole("button", { name: "Decrement by 1" });
+    expect(increment).toBeDisabled();
+    expect(decrement).toBeDisabled();
+    await user.click(decrement);
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("spinbutton", { name: "Quantity" })).toHaveValue(3);
+  });
 });

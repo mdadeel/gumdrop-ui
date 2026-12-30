@@ -1,15 +1,7 @@
 import { Progress as BaseProgress } from "@base-ui/react/progress";
-import {
-  forwardRef,
-  type ComponentPropsWithoutRef,
-  type ComponentRef,
-  type ElementType,
-} from "react";
+import { forwardRef, type ComponentRef } from "react";
 import { cn } from "../../lib/cn";
-
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
+import type { StaticClass } from "../../lib/types";
 
 export interface ProgressProps extends StaticClass<typeof BaseProgress.Root> {
   /** Visible label above the bar, and the accessible name. */

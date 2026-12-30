@@ -1,15 +1,7 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import {
-  forwardRef,
-  type ComponentPropsWithoutRef,
-  type ComponentRef,
-  type ElementType,
-} from "react";
+import { forwardRef, type ComponentRef } from "react";
 import { cn } from "../../lib/cn";
-
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
+import type { StaticClass } from "../../lib/types";
 
 /**
  * Tabs with arrow-key navigation and roving focus from Base UI.

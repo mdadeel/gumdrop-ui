@@ -59,7 +59,9 @@ export function Window({ title, tools, className = "", children, as: Title = "h2
 
 export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
-  useEffect(() => { setStatus("idle"); }, [text]);
+  // Reset when the text changes, during render rather than in an effect (no extra render).
+  const [copiedText, setCopiedText] = useState(text);
+  if (copiedText !== text) { setCopiedText(text); setStatus("idle"); }
   async function copy() {
     try { await navigator.clipboard.writeText(text); setStatus("copied"); } catch { setStatus("error"); }
   }
@@ -75,11 +77,13 @@ export function Code({ code, title, language = "tsx" }: { code: string; title: s
   const text = code.replace(/\r\n/g, "\n");
   return <div className="code">
     <div className="code__copy"><CopyButton text={text} label="Copy code" /></div>
+    {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- The code block scrolls, so it must be keyboard focusable. */}
     <Suspense fallback={<pre tabIndex={0} aria-label={title}><code>{text}</code></pre>}><CodeViewer code={text} title={title} language={language} /></Suspense>
   </div>;
 }
 
 /** One line to paste into a terminal. */
 export function Command({ command }: { command: string }) {
+  // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- A long command scrolls sideways, so it must be keyboard focusable.
   return <div className="command"><code tabIndex={0}>{command}</code><CopyButton text={command} /></div>;
 }

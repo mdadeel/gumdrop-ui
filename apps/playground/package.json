@@ -7,7 +7,9 @@
     "dev": "pnpm --filter @gumdrop-ui/react run build && pnpm run assets && vite",
     "build": "pnpm --filter @gumdrop-ui/react run build && pnpm run assets && tsc --noEmit && vite build && node scripts/seo.mjs",
     "preview": "vite preview",
+    "pretypecheck": "node scripts/ensure-built.mjs",
     "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/ensure-built.mjs",
     "test": "vitest run --testTimeout=30000 && node --test scripts/seo.test.mjs scripts/registry.test.mjs scripts/worker.test.mjs",
     "assets": "node scripts/props.mjs && node scripts/registry.mjs && node scripts/tarball.mjs"
   },

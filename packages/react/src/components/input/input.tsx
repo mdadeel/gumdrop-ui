@@ -16,14 +16,14 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
  * wiring automatically. Outside one, it works as a plain input.
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { size = "md", invalid, className, id, ...props },
+  { size = "md", invalid, className, id, "aria-describedby": describedByProp, ...props },
   ref,
 ) {
   const field = useFieldContext();
 
   const isInvalid = invalid ?? field?.invalid ?? false;
   const describedBy =
-    [props["aria-describedby"], field?.descriptionId, field?.errorId].filter(Boolean).join(" ") ||
+    [describedByProp, field?.descriptionId, field?.errorId].filter(Boolean).join(" ") ||
     undefined;
 
   return (

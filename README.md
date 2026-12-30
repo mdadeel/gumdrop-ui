@@ -59,14 +59,18 @@ docs/             Plans and decisions. Start with REDESIGN.md
 
 ## Development
 
+Requirements: Node.js 20.19 or newer, and pnpm 9.15.9 (run `corepack enable` once and the version in `package.json` is used).
+
 ```bash
 pnpm install       # Install monorepo dependencies
 pnpm dev           # Build library packages and start the website
 pnpm build         # Production build (tokens, ESM/CJS library, playground)
 pnpm test          # Run unit and accessibility tests (Vitest + Testing Library)
-pnpm lint          # Run ESLint across packages
+pnpm lint          # Run ESLint over the library, the website and the build scripts
 pnpm typecheck     # Verify strict TypeScript types across workspaces
 ```
+
+`pnpm typecheck` and `pnpm test` build the library and the site's generated prop tables first when they are missing, so both work on a fresh clone. After changing the library, run `pnpm build` (or keep `pnpm dev` running) so the site sees the change.
 
 ## Contributing
 
@@ -78,4 +82,4 @@ For security vulnerability reporting, please review our [Security Policy](SECURI
 
 ## License
 
-MIT License © Gumdrop Contributors.
+MIT License © 2026 Shahnawas Adeel. See [LICENSE](LICENSE).

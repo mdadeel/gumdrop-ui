@@ -1,0 +1,19 @@
+name: Feature request
+description: Propose a new component, prop or behaviour.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or behaviour
+      description: Props, keyboard behaviour and ARIA pattern, if you have one in mind.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

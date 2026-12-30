@@ -1,17 +1,8 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import {
-  forwardRef,
-  type ComponentPropsWithoutRef,
-  type ComponentRef,
-  type ElementType,
-} from "react";
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef } from "react";
 import { cn } from "../../lib/cn";
+import type { StaticClass } from "../../lib/types";
 import { useGumdropRoot } from "../../provider/gumdrop-provider";
-
-/** Base UI props with a plain-string className (we merge classes ourselves). */
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
 
 /**
  * Modal dialog. Focus is trapped while open, Escape closes it, and focus

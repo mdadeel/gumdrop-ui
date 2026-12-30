@@ -1,13 +1,9 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef, type ElementType } from "react";
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef } from "react";
 import { cn } from "../../lib/cn";
+import type { StaticClass } from "../../lib/types";
 import { useGumdropRoot } from "../../provider/gumdrop-provider";
 import { useFieldContext } from "../field/field";
-
-/** Base UI props with a plain-string className (we merge classes ourselves). */
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
 
 /**
  * Single-value select. Keyboard, typeahead, and screen-reader behavior come from Base UI.

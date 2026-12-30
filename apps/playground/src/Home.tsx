@@ -17,6 +17,7 @@ function Tile({ item, saved, onSave }: { item: Item; saved: boolean; onSave: () 
   return (
     <article className="tile" data-pattern={item.category === "Blocks" || undefined}>
       {/* A picture of the component: the link below is the only thing to reach by keyboard. */}
+      {/* eslint-disable-next-line react-hooks/static-components -- exampleFor returns a module-level component from an eager import.meta.glob, so it is the same component on every render. */}
       <div className="stage" inert><div className="stage__inner"><Example /></div></div>
       <div className="tile__caption">
         <h3><a href={`/components/${item.id}/`}>{item.title}</a></h3>

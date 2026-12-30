@@ -7,14 +7,10 @@ import {
   useState,
   type ComponentPropsWithoutRef,
   type ComponentRef,
-  type ElementType,
 } from "react";
 import { cn } from "../../lib/cn";
+import type { StaticClass } from "../../lib/types";
 import { useGumdropRoot } from "../../provider/gumdrop-provider";
-
-type StaticClass<T extends ElementType> = Omit<ComponentPropsWithoutRef<T>, "className"> & {
-  className?: string;
-};
 
 interface TooltipContextValue {
   popupId: string;

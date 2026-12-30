@@ -95,6 +95,6 @@ export const componentDocs: Record<string, ComponentDoc> = {
   },
   rating: {
     anatomy: "Rating renders `max` star buttons as a single radiogroup; stars up to the current value are filled.",
-    accessibility: "The group is a labelled radiogroup with roving focus. ArrowLeft/ArrowRight, Home, and End move the selection; Enter or Space selects the focused star. readOnly disables the stars.",
+    accessibility: "The group is a labelled radiogroup with roving focus. ArrowLeft/ArrowRight (or ArrowDown/ArrowUp), Home, and End move the selection and focus together; only the selected star is checked. Enter or Space selects the focused star. readOnly disables the stars.",
   },
 };

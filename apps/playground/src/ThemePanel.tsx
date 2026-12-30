@@ -1,5 +1,5 @@
 import { Button, Field, Input, ToggleGroup, Toggle, getAccentPalette, isHexColor } from "@gumdrop-ui/react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { defaultAccent, defaultPreviewTheme, options } from "./previewTheme";
 import { useTheme } from "./site";
 
@@ -15,7 +15,9 @@ const names: Record<string, string> = { none: "Square", sm: "Small", md: "Medium
 export function ThemePanel({ full = false }: { full?: boolean }) {
   const [theme, setTheme] = useTheme();
   const [draft, setDraft] = useState(theme.accent ?? defaultAccent);
-  useEffect(() => setDraft(theme.accent ?? defaultAccent), [theme.accent]);
+  // Follow outside accent changes (reset, another panel) during render rather than in an effect.
+  const [syncedAccent, setSyncedAccent] = useState(theme.accent);
+  if (syncedAccent !== theme.accent) { setSyncedAccent(theme.accent); setDraft(theme.accent ?? defaultAccent); }
   const valid = isHexColor(draft);
   const contrast = valid ? getAccentPalette(draft).contrast : 0;
   const settings = (Object.keys(labels) as (keyof typeof labels)[]).filter((key) => full || key !== "font");

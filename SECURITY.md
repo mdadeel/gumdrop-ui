@@ -25,8 +25,8 @@ We will acknowledge your report once reviewed and coordinate fixes before public
 
 | Version | Supported |
 | --- | --- |
-| Latest `main` / current `0.0.x` | Yes |
-| Older commits and builds | No |
+| Latest release of `@gumdrop-ui/react` and `main` | Yes |
+| Older releases, commits and builds | No |
 
 ## Disclosure Policy
 
